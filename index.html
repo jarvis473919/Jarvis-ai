@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<title>JARVIS AI</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body {
+  margin:0;
+  background:#050b18;
+  color:#e7f7ff;
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+header {padding:25px;color:#55dfff}
+h1 {letter-spacing:8px;font-size:32px}
+.orb {
+  width:170px;height:170px;
+  border-radius:50%;
+  margin:35px auto;
+  border:3px solid #28cfff;
+  box-shadow:0 0 30px #008cff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:55px;
+  color:#61e5ff;
+}
+.panel {
+  margin:15px;padding:18px;
+  background:#0b1b2d;
+  border:1px solid #164365;
+  border-radius:16px;
+}
+button,input {
+  padding:14px;
+  margin:7px;
+  border-radius:10px;
+  font-size:16px;
+}
+button {
+  background:#092943;
+  color:#70eaff;
+  border:1px solid #19baff;
+}
+input {
+  width:85%;
+  background:#0a192b;
+  color:white;
+  border:1px solid #168cba;
+}
+#answer {white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+<h1>JARVIS</h1>
+PERSONAL AI ASSISTANT
+</header>
+
+<div class="orb">J</div>
+<p id="status">SYSTEM ONLINE</p>
+
+<div class="panel">
+<h3>Talk to Jarvis</h3>
+<button onclick="listen()">🎙 SPEAK</button>
+<br>
+<input id="message" placeholder="Ask Jarvis something">
+<button onclick="send()">SEND</button>
+<div id="answer">Awaiting command...</div>
+</div>
+
+<div class="panel">
+<h3>AI VIDEO CREATOR</h3>
+<p>Create animated AI videos.</p>
+<button onclick="window.open('https://www.capcut.com/')">
+OPEN VIDEO CREATOR
+</button>
+</div>
+
+<div class="panel">
+<h3>STOCK MARKET</h3>
+<p>Research stocks and companies.</p>
+<button onclick="window.open('https://finance.yahoo.com/')">
+OPEN STOCK MARKET
+</button>
+</div>
+
+<script>
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  let voice = new SpeechSynthesisUtterance(text);
+  voice.pitch = 0.85;
+  voice.rate = 0.95;
+  speechSynthesis.speak(voice);
+}
+
+function send() {
+  let input = document.getElementById("message");
+  if (!input.value.trim()) return;
+  let answer = "I received your command: " +
+    input.value +
+    ". My AI connection has not been configured yet.";
+  document.getElementById("answer").textContent = answer;
+  speak(answer);
+  input.value = "";
+}
+
+function listen() {
+  const Speech = window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+  if (!Speech) {
+    document.getElementById("status").textContent =
+      "Voice recognition unavailable.";
+    return;
+  }
+  const recognition = new Speech();
+  recognition.lang = "en-US";
+  recognition.onresult = event => {
+    document.getElementById("message").value =
+      event.results[0][0].transcript;
+    send();
+  };
+  recognition.start();
+}
+</script>
+</body>
+</html>

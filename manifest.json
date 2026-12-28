@@ -1,0 +1,15 @@
+  "name": "JARVIS AI",
+  "short_name": "JARVIS",
+  "description": "My personal AI assistant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#050b18",
+  "icons": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f916.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    }
+  ]
+}
